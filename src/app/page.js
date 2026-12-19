@@ -1,12 +1,12 @@
 import Image from "next/image";
+import TextRevel from "./components/TextRevel";
+import InfiniteCarousel from "./components/InfiniteCarousel";
+import { project } from "./data/projects";
 
 export default function Home() {
   return (
-   <main>
-        <div className="h-screen w-full flex justify-center items-center">Hello</div>
-        <div className="h-screen w-full">World</div>
-        <div className="h-screen w-full">From</div>
-        <div className="h-screen w-full">Me</div>
+   <main className="flex justify-center items-center">
+        <InfiniteCarousel projects={project}/>
     </main>
   );
 }

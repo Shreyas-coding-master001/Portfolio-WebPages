@@ -1,5 +1,9 @@
-export default function Page() {
+export default async function Page({params}) {
+    const paramsPage = await params;
+
+    const slug = paramsPage.slug;
+
     return (
-        <div>Project Section</div>
+        <div>Project no: {slug}</div>
     );
 }
