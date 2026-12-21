@@ -24,6 +24,7 @@ const TextRevel = forwardRef(({
         return {
             play: () => t1Ref.current?.play(),
             reverse: () => t1Ref.current?.reverse(),
+            pause: () => t1Ref.current?.pause()
         }
     })
 

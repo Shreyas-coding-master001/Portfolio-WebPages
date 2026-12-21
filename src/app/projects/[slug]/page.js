@@ -4,6 +4,6 @@ export default async function Page({params}) {
     const slug = paramsPage.slug;
 
     return (
-        <div>Project no: {slug}</div>
+        <div>Project: {slug}</div>
     );
 }

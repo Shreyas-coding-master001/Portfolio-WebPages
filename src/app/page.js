@@ -5,7 +5,7 @@ import { project } from "./data/projects";
 
 export default function Home() {
   return (
-   <main className="flex justify-center items-center">
+   <main className="flex justify-center items-start relative">
         <InfiniteCarousel projects={project}/>
     </main>
   );
