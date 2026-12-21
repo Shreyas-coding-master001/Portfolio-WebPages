@@ -2,6 +2,7 @@ export const project = [
     // ==================== FREELANCE PROJECTS ====================
     {
         id: 1,
+        slug: "hk-gidwani-school-website",
         title: "H.K. Gidwani School Website",
         subtitle: "Modern School Management & Digital Platform",
         category: "Freelance Project",
@@ -35,6 +36,7 @@ export const project = [
     // ==================== HACKATHON PROJECTS ====================
     {
         id: 2,
+        slug: "smart-help-ai",
         title: "Smart-Help AI",
         subtitle: "AI-Powered Multi-Tenant Customer Support System",
         category: "Sheriyans Hackathon 2.0",
@@ -66,6 +68,7 @@ export const project = [
 
     {
         id: 3,
+        slug: "voicescribe-ai",
         title: "VoiceScribe AI",
         subtitle: "AI-Powered Healthcare Intelligence & Clinical Documentation",
         category: "GDG AI Hackathon 2.0",
@@ -96,6 +99,7 @@ export const project = [
 
     {
         id: 4,
+        slug: "vitality",
         title: "Vitality",
         subtitle: "Healthcare & Well-Being Web Experience",
         category: "Web Development Competition",
@@ -126,6 +130,7 @@ export const project = [
     // ==================== PERSONAL PROJECTS ====================
     {
         id: 5,
+        slug: "scribble-clone-game",
         title: "Scribble Clone Game",
         subtitle: "Real-Time Multiplayer Drawing & Guessing Game",
         category: "Personal Project",
@@ -155,6 +160,7 @@ export const project = [
 
     {
         id: 6,
+        slug: "moodify",
         title: "Moodify",
         subtitle: "Real-Time Emotion-Based Music Recommendation System",
         category: "Personal Project",
@@ -185,6 +191,7 @@ export const project = [
 
     {
         id: 7,
+        slug: "perplexity-ai-clone",
         title: "Perplexity AI Clone",
         subtitle: "AI-Powered Search Assistant with RAG",
         category: "Personal Project",
@@ -213,6 +220,7 @@ export const project = [
 
     {
         id: 8,
+        slug: "macos-inspired-portfolio",
         title: "MacOS Inspired Portfolio",
         subtitle: "Interactive Desktop Experience for Developer Portfolio",
         category: "Personal Project",
