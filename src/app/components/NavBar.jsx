@@ -1,21 +1,16 @@
-"use client";
-
-import React, {useRef} from 'react'
+import React from 'react'
 import TextRevel from './TextRevel.jsx';
 import { IoIosHome } from "react-icons/io";
 import { FcAbout } from "react-icons/fc";
 import { IoIosContact } from "react-icons/io";
-import gsap from '../libs/gsap.js';
 import TextHoverAnimation from './TextHoverAnimation.jsx';
+import { screenWidth } from '../hooks/useScreenSize.js';
 
 const NavBar = () => {
-    const lineRef1 = useRef(null);
-    const lineRef2 = useRef(null);
-    const lineRef3 = useRef(null);
-
+    
   return (
     <div className='h-[4rem] flex items-center justify-between px-3'>
-      {window.innerWidth > 768? 
+      {screenWidth > 768? 
       <>
         <div className="left">
             <TextRevel className= "text-2xl font-extrabold"><h1>Shreyas Patil</h1></TextRevel>   
@@ -61,4 +56,4 @@ const NavBar = () => {
   )
 }
 
-export default NavBar
+export default NavBar;
