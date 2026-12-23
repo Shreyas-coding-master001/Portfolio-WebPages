@@ -6,6 +6,7 @@ import gsap, { ScrollTrigger, SplitText, useGSAP } from '@/app/libs/gsap.js';
 const TextRevel = forwardRef(({
     children,
     className = "",
+    alreadySplitted = false,
     splitby = "words",
     scrollStart = "top 50%", //Top of element hits the 50% of the screen.
     delay = "0.4",
@@ -34,7 +35,7 @@ const TextRevel = forwardRef(({
             lineThreshold: 0.3
         });
 
-        const elements = splitRef.current[splitby];
+        let elements = splitRef.current[splitby];
 
         gsap.set(elements, {
             yPercent: 110,

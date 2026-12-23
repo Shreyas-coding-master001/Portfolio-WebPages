@@ -2,8 +2,6 @@
 
 import { useState, useEffect } from "react";
 
-const screenWidth= window.innerWidth, screenHeight= window.innerHeight;
-
 export default function useScreenSize() {
   const [screenSize, setScreenSize] = useState({
     width: 0,
@@ -27,5 +25,3 @@ export default function useScreenSize() {
 
   return screenSize;
 }
-
-export { screenWidth, screenHeight };

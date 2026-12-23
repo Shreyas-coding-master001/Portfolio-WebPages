@@ -2,14 +2,16 @@
 
 import React, { useRef, useEffect, useState } from 'react'
 import TextRevel from './TextRevel';
-import gsap, {Flip} from '../libs/gsap';
+import gsap from '../libs/gsap';
 import useViewTransformation from '../hooks/useViewTransformation';
+import useScreenSize from '../hooks/useScreenSize';
 
 const CarouselCard = ({project, onHoverStart, onHoverEnd}) => {
     let CARD_W = 320, CARD_H = 250, SCALE = 1.35;
+    const {width} = useScreenSize();
 
     const [isMobile, setIsMobile] = useState(
-      () => window.innerWidth < 768
+      () => width < 768
     );
 
     if(isMobile) {
@@ -23,9 +25,6 @@ const CarouselCard = ({project, onHoverStart, onHoverEnd}) => {
     const numberRef = useRef(null);
     const titleRef = useRef(null);
     const imgRef = useRef(null);
-
-
-    let state = null;
 
     const onEnter = () => {
       onHoverStart();

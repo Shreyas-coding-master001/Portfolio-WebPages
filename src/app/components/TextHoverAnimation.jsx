@@ -1,101 +1,70 @@
 "use client";
 
-import React, { useEffect, useRef } from 'react'
-import gsap, {SplitText, useGSAP} from '../libs/gsap';
-import { Timeline } from 'gsap/gsap-core.js';
+import React, { useRef } from "react";
+import gsap, { SplitText, useGSAP } from "../libs/gsap";
 
 const TextHoverAnimation = ({
-        className,
-        trigger= "hover",
-        Duration= 0.2,
-        Ease= "power1.in",
-        delay= 0.2,
-        stagger= 0.05,
-        children,
-        TextVisible = children,
-        ref
-    }) => {
+    children,
+    className = "",
+    duration = 0.2,
+    ease = "power1.in",
+    stagger = 0.05,
+    trigger = "mount"
+}) => {
+    const root = useRef(null);
+    const first = useRef(null);
+    const second = useRef(null);
+    const tl = useRef(null);
+    const t2 = useRef(null);
+    
 
-    const content = useRef(null);
-    const contentChild1 = useRef(null);
-    const contentChild2 = useRef(null);
-    const splitChar = useRef(null);
-    const splitChar2 = useRef(null);
-    const t1ref = useRef(null);
+    useGSAP(() => {
+        const a = SplitText.create(first.current, { type: "words,chars" });
+        const b = SplitText.create(second.current, { type: "words,chars" });
 
-    useEffect(() => {
-        splitChar.current = SplitText.create(contentChild1.current, {
-            type: "chars",
-            lineThreshold: 0.3,
+        const vars = { yPercent: -100, duration, ease, stagger };
+
+        gsap.set(a.chars, {
+            yPercent: 110,
+            opacity: 0
+        })
+
+        tl.current = gsap.timeline({ paused: true })
+            .to(a.chars, vars)
+            .to(b.chars, vars, "<");
+
+        t2.current = gsap.timeline({ paused: true })
+            .to(a.chars, {
+                yPercent: 0,
+                opacity: 1,
+                duration: 1.2,
+                ease,
+                stagger: {
+                    each: 0.3,
+                    from: "start"
+                }
         });
+        
+        if(trigger === "mount") {
+            t2.current?.play();
+        }
 
-        splitChar2.current = SplitText.create(contentChild2.current, {
-            type: "chars",
-            lineThreshold: 0.3,
-        });
+        }, { scope: root, dependencies: [duration, ease, stagger], revertOnUpdate: true });
 
-        t1ref.current = gsap.timeline({
-            paused: true,
-            defaults: {delay}
-        });        
-
-        t1ref.current.to(splitChar.current.chars, {
-            yPercent: -100,
-            duration: Duration,
-            ease: Ease,
-            stagger: 0.02,
-            overwrite: true,
-            stagger: {
-                each: stagger,
-                from: "start"
-            }
-        });
-        t1ref.current.to(splitChar2.current.chars, {
-            yPercent: -100,
-            duration: Duration,
-            ease: Ease,
-            stagger: 0.02,
-            overwrite: true,
-            stagger: {
-                each: stagger,
-                from: "start"
-            }
-        }, "-=0.6")
-
-        return () => {
-            splitChar.current?.revert();
-            splitChar2.current?.revert();
-            t1ref.current?.kill();
-        };
-    }, [children]);
-
-    function handleMouseEnter() {
-        if (!splitChar.current || !splitChar2.current) return;
-
-        t1ref.current?.play();
-    }
-
-    function handleMouseLeave() {
-        if (!splitChar.current || !splitChar2.current) return;
-
-        t1ref.current?.reverse();
-    }
-
-  return (
-    <div ref={content}
-    onMouseEnter={handleMouseEnter}
-    onMouseLeave={handleMouseLeave}
-    className={`${className}   overflow-hidden whitespace-nowrap flex flex-col flex-1`}>
-        <div ref={contentChild1} className='pointer-events-none flex flex-col'>
-            {children}
+    return (
+        <div
+            ref={root}
+            onMouseEnter={() => tl.current?.play()}
+            onMouseLeave={() => tl.current?.reverse()}
+            className={`relative overflow-hidden whitespace-nowrap ${className}`}
+        >
+            {/* must be a plain div, not TextRevel */}
+            <div ref={first}>{children}</div>
+            <div ref={second} aria-hidden="true" className="absolute left-0 top-full">
+                {children}
+            </div>
         </div>
-
-        <div ref={contentChild2}
-        aria-hidden="true" className="pointer-events-none absolute left-0 top-full ">
-            {TextVisible}
-        </div>
-    </div>
-  )
-}
+    );
+};
 
 export default TextHoverAnimation;
