@@ -6,7 +6,6 @@ import gsap, { ScrollTrigger, SplitText, useGSAP } from '@/app/libs/gsap.js';
 const TextRevel = forwardRef(({
     children,
     className = "",
-    alreadySplitted = false,
     splitby = "words",
     scrollStart = "top 50%", //Top of element hits the 50% of the screen.
     delay = "0.4",
@@ -14,6 +13,7 @@ const TextRevel = forwardRef(({
     duration= "1.2",
     stagger = 0.3,
     trigger = "mount",
+    reverseSpeed= 1,
 
 }, ref) => {
 
@@ -24,7 +24,7 @@ const TextRevel = forwardRef(({
     useImperativeHandle(ref, () => {
         return {
             play: () => t1Ref.current?.play(),
-            reverse: () => t1Ref.current?.reverse(),
+            reverse: () => t1Ref.current?.timeScale(reverseSpeed).reverse(),
             pause: () => t1Ref.current?.pause()
         }
     })

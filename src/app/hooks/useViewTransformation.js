@@ -11,8 +11,8 @@ function createStrips(NoStrips = 7) {
         position: fixed;
         z-index: 999;
         pointer-events : none;
-        inset: 0;
-        display: flex
+        inset: 0;       //top: 0; right: 0; bottom: 0; left: 0;
+        display: flex;
     `;
 
     for(let i=1; i<= NoStrips; i++ ) {
@@ -20,8 +20,8 @@ function createStrips(NoStrips = 7) {
         strips.style.cssText = `
             height: 100%;
             background-color: #ededed;
-            transform: scaleY(0);
-            flex: 1;
+            transform: scaleY(0);   
+            flex: 1;        //This flex: 1 1 0 {flex-grow: 1,flex-shrik: 1, flex-basis: 0%}
             transform-origin: bottom;
         `;
 
@@ -69,7 +69,7 @@ const useViewTransformation = (NoStrips) => {
                     scaleY: 0,
                     ease: "power1.out",
                     duration: 0.35,
-                    delay: 0.12,
+                    delay: 0.5,
                     stagger: {
                         each: 0.03,
                         from: fromTrans

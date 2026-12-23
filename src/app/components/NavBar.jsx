@@ -7,7 +7,7 @@ import TextHoverAnimation from './TextHoverAnimation.jsx';
 
 const NavBar = () => {
   return (
-    <div className='h-[4rem] flex items-center justify-between px-3'>
+    <div className='h-15 flex items-center justify-between px-3'>
         <div className="left">
             <TextRevel className="text-2xl font-bold md:font-extrabold"><h1>Shreyas Patil</h1></TextRevel>
         </div>

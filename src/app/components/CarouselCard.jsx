@@ -70,7 +70,6 @@ const CarouselCard = ({project, onHoverStart, onHoverEnd}) => {
 
     const {navigateto} = useViewTransformation();
     const handleClick = () => {
-
       navigateto(`/projects/${project.slug}`);
     }
 
@@ -94,10 +93,10 @@ const CarouselCard = ({project, onHoverStart, onHoverEnd}) => {
           className='absolute left-0 flex flex-col gap-2 pointer-events-none z-50'
         >
           <TextRevel ref={numberRef} duration="0.5" trigger="maunal" splitby="chars"
-          className="text-2xl font-inter"
+          className="text-2xl font-inter" reverseSpeed = "2"
           > <h3>{project.id}</h3>
           </TextRevel>
-          <TextRevel ref={titleRef} duration="0.3 " trigger="maunal" splitby="words">
+          <TextRevel ref={titleRef} duration="0.3 " trigger="maunal" splitby="words" reverseSpeed = "2">
             <h2 className='text-2xl'>{project.title}</h2>
             <h3 className="text-gray-500">{project.subtitle}</h3>
           </TextRevel>
